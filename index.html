@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapWorld — процедурный генератор островов</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-card">
+        <h1 class="game-title">MapWorld</h1>
+        <p class="game-subtitle">Процедурные острова и карты в браузере</p>
+        <div class="control-group">
+          <label for="seedInput">Seed</label>
+          <div class="seed-row">
+            <input id="seedInput" type="text" value="mapworld" spellcheck="false" autocomplete="off">
+            <button id="randomSeedBtn" class="btn" title="Случайный seed">🎲</button>
+          </div>
+        </div>
+        <button id="createWorldBtn" class="btn btn-primary btn-large">Создать остров</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 2: ЗАГРУЗКА -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-card">
+        <canvas id="loaderCanvas" width="280" height="160"></canvas>
+        <p class="loading-text">Формирование острова…</p>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 3: КАРТА МИРА -->
+    <div id="screen-game" class="screen">
+      <canvas id="worldCanvas" width="720" height="720"></canvas>
+
+      <div id="gamePanel" class="panel">
+        <button id="backToMenuBtn" class="btn btn-back">← В меню</button>
+        <label class="checkbox-label">
+          <input id="gridToggle" type="checkbox" checked>
+          <span>Сетка/изолинии</span>
+        </label>
+        <label class="checkbox-label">
+          <input id="peakToggle" type="checkbox">
+          <span>Высшая точка</span>
+        </label>
+        <button id="exportPngBtn" class="btn btn-back" title="Сохранить карту в PNG">PNG</button>
+        <span id="seedBadge" class="seed-badge">seed: —</span>
+      </div>
+
+      <!-- Легенда биомов и краткая сводка -->
+      <div id="legend" class="panel legend">
+        <div class="legend-title">Биомы</div>
+        <div class="legend-grid">
+          <span class="legend-item"><i class="sw-ocean"></i>Океан</span>
+          <span class="legend-item"><i class="sw-shallow"></i>Мелководье</span>
+          <span class="legend-item"><i class="sw-beach"></i>Пляж</span>
+          <span class="legend-item"><i class="sw-grass"></i>Трава</span>
+          <span class="legend-item"><i class="sw-forest"></i>Лес</span>
+          <span class="legend-item"><i class="sw-rock"></i>Скала</span>
+        </div>
+        <div id="worldStats" class="legend-stats">—</div>
+      </div>
+
+      <!-- Инспектор клетки -->
+      <div id="inspector" class="panel inspector hidden">
+        <div class="inspector-row"><span class="label">Координаты</span><span id="inspXY">—</span></div>
+        <div class="inspector-row"><span class="label">Высота</span><span id="inspElev">—</span></div>
+        <div class="inspector-row"><span class="label">Глубина</span><span id="inspDepth">—</span></div>
+        <div class="inspector-row"><span class="label">Биом</span><span id="inspBiome">—</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Без ES-модулей: обычные теги в порядке зависимостей -->
+  <script src="js/rng.js"></script>
+  <script src="js/lake.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

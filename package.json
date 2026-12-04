@@ -1,0 +1,10 @@
+{
+  "name": "mapworld",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Процедурный генератор островов и карт в браузере",
+  "scripts": {
+    "check": "node tools/validate.js",
+    "check:quick": "node tools/validate.js --seeds=50"
+  }
+}

@@ -1,0 +1,21 @@
+# ОС
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Редакторы
+*.swp
+*~
+.vscode/
+.idea/
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# Зависимости
+node_modules/
+
+# Личное
+/Screenshots/
+/feedback/
