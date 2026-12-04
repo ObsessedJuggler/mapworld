@@ -97,4 +97,5 @@ MapWorld — процедурный генератор островов и ка�
 Подробности — в `docs/dev/STATE.md` и `docs/dev/Roadmap.md`.
 
 ## GitHub
-Репозиторий пока не создан.
+Репозиторий: <https://github.com/ObsessedJuggler/mapworld> — публичный,
+основная ветка `main`, удалённый репозиторий называется `origin`.
